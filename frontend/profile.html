@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="profile-container">
+      <div class="avatar-box">
+        <a
+          class="fixed-link"
+          href="index.html"
+          >Feed</a
+        >
+
+        <img
+          id="avatarImage"
+          src="https://plus.unsplash.com/premium_photo-1763669872286-8e4180ab916c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDJ8NnNNVmpUTFNrZVF8fGVufDB8fHx8fA%3D%3D"
+          alt="User Avatar"
+        />
+        <label for="avatarInput" class="upload-btn">Upload Avatar</label>
+        <input type="file" id="avatarInput" accept="image/*" />
+      </div>
+      <h2 class="profile-username" id="username">Loading...</h2>
+
+      <p class="profile-bio" id="bio">Loading bio...</p>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div>
+          <span id="followersCount">0</span>
+          <small>Followers</small>
+        </div>
+
+        <div>
+          <span id="followingCount">0</span>
+          <small>Following</small>
+        </div>
+      </div>
+
+      <div class="edit-section">
+        <label>Name</label>
+        <input type="text" id="editName" />
+
+        <label>Bio</label>
+        <textarea id="editBio"></textarea>
+
+        <button class="save-btn" id="saveBtn">Save Changes</button>
+      </div>
+    </div>
+
+    <script src="./assets/js/profile.js"></script>
+  </body>
+</html>

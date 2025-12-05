@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    /* General Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Posts List */
+#postsList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Post Card */
+.post-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.post-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Post Header */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #e0e0e0;
+}
+
+.post-user-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.username {
+  font-weight: 600;
+  font-size: 14px;
+  color: #050505;
+}
+
+.time {
+  font-size: 12px;
+  color: #65676b;
+}
+
+/* Follow Button */
+.follow-btn {
+  background-color: #e4e6eb;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #0a66c2;
+}
+
+.follow-btn:hover:not(.following) {
+  background-color: #d0d2d7;
+}
+
+.follow-btn.following {
+  background-color: #0a66c2;
+  color: white;
+}
+
+.follow-btn.following:hover {
+  background-color: #084d99;
+}
+
+/* Post Content */
+.post-content {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: #050505;
+}
+
+/* Post Image */
+.post-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Post Actions */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 16px;
+}
+
+.like-btn {
+  background: none;
+  border: none;
+  color: #65676b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.like-btn:hover {
+  background-color: #f0f2f5;
+  color: #0a66c2;
+}
+
+.like-btn.liked {
+  color: #ed4956;
+}
+
+.likes-counter {
+  font-size: 13px;
+  color: #65676b;
+  margin-left: auto;
+}
+
+/* Comments Section */
+.comments-section {
+  margin-top: 16px;
+}
+
+.comments-section h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #050505;
+}
+
+.comments-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Comment Item */
+.comment-item {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #e0e0e0;
+  flex-shrink: 0;
+}
+
+.comment-username {
+  font-weight: 600;
+  font-size: 13px;
+  color: #050505;
+}
+
+.comment-content {
+  font-size: 13px;
+  color: #050505;
+  margin: 4px 0;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: #65676b;
+}
+
+/* Comment Form */
+.comment-form {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-input {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.comment-input:focus {
+  border-color: #0a66c2;
+}
+
+.comment-btn {
+  background-color: #0a66c2;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.comment-btn:hover {
+  background-color: #084d99;
+}
+
+/* Post Creation Area */
+#postContent {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#postContent:focus {
+  border-color: #0a66c2;
+}
+
+#postImage {
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+#postBtn {
+  background-color: #0a66c2;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#postBtn:hover {
+  background-color: #084d99;
+}
+
+#postBtn:active {
+  transform: scale(0.98);
+}
+
+/* Scrollbar Styling */
+.comments-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.comments-list::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .container {
+    padding: 10px;
+  }
+
+  .post-card {
+    padding: 12px;
+  }
+
+  .post-header {
+    flex-wrap: wrap;
+  }
+
+  .follow-btn {
+    margin-left: auto;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .post-image {
+    max-height: 300px;
+  }
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #999;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+  </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <h2>Login</h2>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button id="loginBtn">Login</button>
+
+  <p id="para">Don’t have an account? <a href="register.html">Register</a></p>
+
+  <p id="message"></p>
+</div>
+
+<script src="./assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+const app = require("../app");
+const http = require("http");
+
+const server = http.createServer(app);
+const allowedOrigins = require("../config/corsOrigins");
+
+// Attach socket.io to the server
+const io = require("socket.io")(server, {
+  cors: {
+    origin: allowedOrigins,
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  },
+});
+
+// Make io available in controllers via req.io
+app.set("io", io);
+
+// Socket.io events
+io.on("connection", (socket) => {
+  console.log("User connected:", socket.id);
+
+  socket.on("joinPost", (postId) => {
+    socket.join(postId);
+  });
+});
+
+// Start server
+const port = process.env.PORT || 5000;
+server.listen(port, () => console.log("Server running on port " + port));

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Feed</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <div class="feed-container">
+      <h2 class="title">Home Feed</h2>
+
+      <a class="fixed-link" href="profile.html">Profile</a>
+      <a class="fixed-link-2" href="login.html">Logout</a>
+
+      <!-- CREATE POST FORM -->
+      <div class="create-post-box">
+        <textarea
+          id="postContent"
+          placeholder="What's on your mind?"
+        ></textarea>
+
+        <div>
+          <label for="postImage" class="upload-label">Upload Image</label>
+          <input type="file" id="postImage" accept="image/*" hidden />
+
+          <button id="postBtn" class="post-btn">Post</button>
+        </div>
+      </div>
+
+      <!-- POST LIST -->
+      <div id="postsList"></div>
+
+      <!-- Comments -->
+      <div id="comments"></div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="./assets/js/feed.js"></script>
+  </body>
+</html>
