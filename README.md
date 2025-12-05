@@ -1,8 +1,8 @@
-### 📱 Social Media App
+#### 📱 Social Media App
 
 A simple full-stack social media application where users can create accounts, post content, like posts, and comment on posts. Includes secure authentication (login/logout), user profile pages, and a real-time updating feed.
 
-## 🚀 Features
+### 🚀 Features
 ## 🔐 Authentication
 
 User Registration
@@ -41,7 +41,7 @@ Display comments under each post
 
 Comment count per post
 
-## 🏗️ Tech Stack
+### 🏗️ Tech Stack
 
 (Adjust according to your project)
 
